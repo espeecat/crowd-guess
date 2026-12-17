@@ -65,7 +65,7 @@ function problem(q: StoredQuestion, seen: Set<string>): string | null {
   return null;
 }
 
-const SYSTEM = `You write questions for Crowd Guess, a daily web game. Each day players vote on five light-hearted opinion or habit questions; the next day everyone guesses what percentage of players picked one highlighted answer ("target"). Good questions:
+const SYSTEM = `You write questions for Moosense, a daily web game. Each day players vote on five light-hearted opinion or habit questions; the next day everyone guesses what percentage of players picked one highlighted answer ("target"). Good questions:
 
 - Split people genuinely: the target answer should land roughly between 20% and 80%, ideally 30–70%.
 - Are quick to read on a phone (under ~90 characters), with short options (1–4 words).

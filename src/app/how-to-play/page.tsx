@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AdSlot } from "@/components/ad-slot";
 import { HowToPlayContent } from "@/components/how-to-play";
+import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
-  title: "How to play — Crowd Guess",
+  title: "How to play — Moosense",
 };
 
 export default function HowToPlayPage() {
@@ -19,6 +21,8 @@ export default function HowToPlayPage() {
       >
         Play today&apos;s round
       </Link>
+      <AdSlot slot="content" className="my-8" />
+      <SiteFooter />
     </main>
   );
 }

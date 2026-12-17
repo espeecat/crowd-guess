@@ -6,7 +6,7 @@ import type { PlayResult } from "./types";
 export function shareSummary(number: number, play: PlayResult): string {
   const top = standout(play.results);
   return [
-    `👥 Crowd Guess #${number} — ${play.score}/${play.max}`,
+    `🐄 Moosense #${number} — ${play.score}/${play.max}`,
     play.results.map(resultEmoji).join(""),
     top ? standoutLine(top) : "",
   ]

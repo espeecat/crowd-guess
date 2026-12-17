@@ -2,6 +2,7 @@
 
 import { miss, resultEmoji, standout, standoutLine, targetPercent } from "@/lib/scoring";
 import type { PlayResult, QuestionResult } from "@/lib/types";
+import { AdSlot } from "./ad-slot";
 import { SharePanel } from "./share-panel";
 
 export function Results({ number, play }: { number: number; play: PlayResult }) {
@@ -32,6 +33,9 @@ export function Results({ number, play }: { number: number; play: PlayResult }) 
       <p className="text-center text-sm text-ink-soft">
         Come back tomorrow to see how today&apos;s votes turned out.
       </p>
+
+      {/* Below everything interactive, so it can't be tapped by accident. */}
+      <AdSlot slot="results" className="pt-4" />
     </section>
   );
 }

@@ -1,4 +1,4 @@
-# Crowd Guess
+# Moosense
 
 A daily game: **vote** on today's opinion questions, then **predict** what % of players picked an answer on yesterday's questions. Scored out of 500.
 
@@ -55,6 +55,22 @@ npm run db:seed
 ```
 
 The script sends your existing questions so Claude avoids repeats, then filters out duplicates, bad splits and too-predictable questions. Running `generate` again tops up the existing draft. Splits are Claude's estimates, used only as the starter votes.
+
+## Analytics & ads
+
+Google Analytics 4 and AdSense are built in but **off until you set their IDs** (see `.env.example`). Add them in Vercel → Settings → Environment Variables (Production), then **redeploy** — `NEXT_PUBLIC_*` values are baked in at build time.
+
+| Variable | Turns on |
+| --- | --- |
+| `NEXT_PUBLIC_GA_ID` | GA4 page views + events: `votes_submitted`, `round_complete` (score), `share` (method) |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | AdSense script, `/ads.txt`, Google's consent message |
+| `NEXT_PUBLIC_ADSENSE_SLOT_RESULTS` | Ad at the bottom of the results screen |
+| `NEXT_PUBLIC_ADSENSE_SLOT_CONTENT` | Ad on the How to play page |
+| `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL` | Shown on `/privacy` |
+
+Consent (UK/EU/CH): Google Consent Mode v2 defaults are set before any tag loads. With **GA only**, the site's own banner asks. With **AdSense**, enable Google's certified consent message in AdSense → Privacy & messaging (it replaces the banner). "Cookie settings" in the footer reopens whichever is active. Ads are never shown on the vote/predict steps, to avoid accidental taps.
+
+AdSense review needs the privacy page (`/privacy`) and usually a custom domain.
 
 ## Deploying (Vercel + Neon)
 

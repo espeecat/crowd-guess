@@ -2,6 +2,7 @@
 
 import { CheckIcon, CopyIcon, Share1Icon } from "@radix-ui/react-icons";
 import { useState, useSyncExternalStore } from "react";
+import { track } from "@/lib/analytics";
 import { shareTargets, shareText } from "@/lib/share";
 import type { PlayResult } from "@/lib/types";
 import { useToast } from "./toast";
@@ -23,9 +24,14 @@ export function SharePanel({ number, play }: { number: number; play: PlayResult 
   );
   const text = shareText(number, play, url);
 
+  // GA4's recommended "share" event.
+  const logShare = (method: string) =>
+    track("share", { method, content_type: "round_result", item_id: `round_${number}` });
+
   async function copy() {
     try {
       await navigator.clipboard.writeText(text);
+      logShare("copy");
       setCopied(true);
       toast("Copied results to clipboard");
       window.setTimeout(() => setCopied(false), 2000);
@@ -37,6 +43,7 @@ export function SharePanel({ number, play }: { number: number; play: PlayResult 
   async function nativeShare() {
     try {
       await navigator.share({ text });
+      logShare("native");
     } catch {
       // Share sheet dismissed — nothing to do.
     }
@@ -72,6 +79,7 @@ export function SharePanel({ number, play }: { number: number; play: PlayResult 
             href={t.href}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => logShare(t.name.toLowerCase())}
             style={{ backgroundColor: t.color }}
             className="rounded-full px-3 py-1.5 text-xs font-bold text-white ring-1 ring-white/10 transition-opacity hover:opacity-85"
           >

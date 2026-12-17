@@ -3,12 +3,14 @@
 import { QuestionMarkCircledIcon } from "@radix-ui/react-icons";
 import { useCallback, useEffect, useState } from "react";
 import { loadDay, submitPredictions, submitVotes } from "@/app/actions";
+import { track } from "@/lib/analytics";
 import { formatLong, isDateKey, localTodayKey } from "@/lib/dates";
 import type { DayData, PlayResult } from "@/lib/types";
 import { HowToPlayContent } from "./how-to-play";
 import { Modal } from "./modal";
 import { PredictStep } from "./predict-step";
 import { Results } from "./results";
+import { SiteFooter } from "./site-footer";
 import { useToast } from "./toast";
 import { VoteStep } from "./vote-step";
 
@@ -56,6 +58,7 @@ export function Game() {
     const res = await submitVotes(day.date, answers);
     setBusy(false);
     if (!res.ok) return toast(res.error, 2500);
+    track("votes_submitted", { round_number: day.number });
     toast("Votes in! Now read the crowd");
     setStep(day.predict.length > 0 ? "predict" : "done");
     window.scrollTo({ top: 0 });
@@ -67,6 +70,7 @@ export function Game() {
     const res = await submitPredictions(day.date, guesses);
     setBusy(false);
     if (!res.ok) return toast(res.error, 2500);
+    track("round_complete", { round_number: day.number, score: res.data.score });
     setPlay(res.data);
     setStep("results");
     window.scrollTo({ top: 0 });
@@ -75,15 +79,19 @@ export function Game() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))]">
       <header className="flex items-center justify-between gap-3 py-2">
-        <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight">
-            Crowd <span className="text-accent">Guess</span>
-          </h1>
-          {day && (
-            <p className="text-sm text-ink-soft">
-              #{day.number} · {formatLong(day.date)}
-            </p>
-          )}
+        <div className="flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG, no optimisation needed */}
+          <img src="/moosense-mark.svg" alt="" width={44} height={44} className="size-11 rounded-xl shadow-key" />
+          <div>
+            <h1 className="font-display text-2xl font-bold tracking-tight">
+              Moo<span className="text-accent">sense</span>
+            </h1>
+            {day && (
+              <p className="text-sm text-ink-soft">
+                #{day.number} · {formatLong(day.date)}
+              </p>
+            )}
+          </div>
         </div>
         <button
           type="button"
@@ -128,6 +136,7 @@ export function Game() {
           </div>
         )}
       </main>
+      <SiteFooter />
     </div>
   );
 }
