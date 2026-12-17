@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Comfortaa, Nunito } from "next/font/google";
+import { Fredoka, Rubik } from "next/font/google";
 import { Analytics, AnalyticsHead } from "@/components/analytics";
 import { ToastProvider } from "@/components/toast";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const comfortaa = Comfortaa({ variable: "--font-comfortaa", subsets: ["latin"], weight: ["500", "700"] });
-const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"] });
+const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"], weight: ["500", "600", "700"] });
+const rubik = Rubik({ variable: "--font-rubik", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -20,14 +20,14 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f1eff4" },
-    { media: "(prefers-color-scheme: dark)", color: "#141218" },
+    { media: "(prefers-color-scheme: light)", color: "#e6f3fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1a2b" },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${comfortaa.variable} ${nunito.variable} h-full antialiased`}>
+    <html lang="en" className={`${fredoka.variable} ${rubik.variable} h-full antialiased`}>
       <head>
         <AnalyticsHead />
       </head>

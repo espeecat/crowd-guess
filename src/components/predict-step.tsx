@@ -36,7 +36,7 @@ export function PredictStep({
                   <span
                     key={option}
                     className={`rounded-full px-2.5 py-1 text-sm font-bold ${
-                      i === q.targetIndex ? "bg-accent text-accent-ink" : "bg-surface-2 text-ink-soft"
+                      i === q.targetIndex ? "bg-pick text-pick-ink" : "bg-surface-2 text-ink-soft"
                     }`}
                   >
                     {option}
@@ -57,7 +57,7 @@ export function PredictStep({
                 step={1}
                 value={value}
                 onChange={(e) => setGuesses((g) => ({ ...g, [q.id]: Number(e.target.value) }))}
-                className="mt-2 w-full accent-[var(--accent)]"
+                className="mt-2 w-full accent-[var(--pick)]"
               />
               <div className="flex justify-between text-xs text-ink-soft">
                 <span>0%</span>
@@ -69,12 +69,12 @@ export function PredictStep({
         })}
       </div>
 
-      <div className="sticky bottom-0 -mx-4 mt-4 bg-gradient-to-t from-bg via-bg to-transparent px-4 pt-6 pb-2">
+      <div className="sticky bottom-0 -mx-4 mt-4 bg-gradient-to-t from-[var(--bg-2)] via-[var(--bg-2)] to-transparent px-4 pt-6 pb-2">
         <button
           type="button"
           disabled={busy}
           onClick={() => onSubmit(guesses)}
-          className="w-full rounded-full bg-accent py-3 font-display text-lg font-bold text-accent-ink shadow-key transition-opacity disabled:opacity-40"
+          className="btn-chunky w-full rounded-2xl bg-accent py-3.5 font-display text-xl font-semibold tracking-wide text-accent-ink disabled:opacity-40"
         >
           {busy ? "Scoring…" : "Reveal the crowd"}
         </button>

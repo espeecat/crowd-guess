@@ -50,7 +50,7 @@ export function SharePanel({ number, play }: { number: number; play: PlayResult 
   }
 
   const primary =
-    "flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 font-display font-bold shadow-key active:scale-95";
+    "flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 font-display font-semibold";
 
   return (
     <div className="space-y-3">
@@ -59,14 +59,14 @@ export function SharePanel({ number, play }: { number: number; play: PlayResult 
       </pre>
       <div className="flex gap-2">
         {canNativeShare && (
-          <button type="button" onClick={nativeShare} className={`${primary} bg-accent text-accent-ink`}>
+          <button type="button" onClick={nativeShare} className={`${primary} btn-chunky bg-accent text-accent-ink`}>
             <Share1Icon className="size-4" /> Share
           </button>
         )}
         <button
           type="button"
           onClick={copy}
-          className={`${primary} ${canNativeShare ? "bg-surface-2 text-ink" : "bg-accent text-accent-ink"}`}
+          className={`${primary} ${canNativeShare ? "bg-surface-2 text-ink" : "btn-chunky bg-accent text-accent-ink"}`}
         >
           {copied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}
           {copied ? "Copied" : "Copy result"}

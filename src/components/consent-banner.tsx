@@ -38,7 +38,7 @@ export function ConsentBanner() {
           <button
             type="button"
             onClick={() => choose("granted")}
-            className="flex-1 rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-ink"
+            className="btn-chunky flex-1 rounded-2xl bg-accent px-4 py-2 text-sm font-bold text-accent-ink"
           >
             Allow
           </button>

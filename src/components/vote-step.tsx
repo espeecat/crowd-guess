@@ -39,10 +39,10 @@ export function VoteStep({
                     role="radio"
                     aria-checked={selected}
                     onClick={() => setAnswers((a) => ({ ...a, [q.id]: i }))}
-                    className={`rounded-xl px-3 py-2.5 font-bold transition-colors active:scale-[0.98] ${
+                    className={`rounded-xl px-3 py-2.5 font-display text-[17px] font-semibold ${
                       selected
-                        ? "bg-accent text-accent-ink"
-                        : "bg-surface-2 text-ink ring-1 ring-line-soft hover:ring-accent"
+                        ? "btn-pick translate-y-0 bg-pick text-pick-ink"
+                        : "btn-option bg-surface-2 text-ink ring-1 ring-line-soft hover:ring-pick"
                     }`}
                   >
                     {option}
@@ -54,12 +54,12 @@ export function VoteStep({
         ))}
       </div>
 
-      <div className="sticky bottom-0 -mx-4 mt-4 bg-gradient-to-t from-bg via-bg to-transparent px-4 pt-6 pb-2">
+      <div className="sticky bottom-0 -mx-4 mt-4 bg-gradient-to-t from-[var(--bg-2)] via-[var(--bg-2)] to-transparent px-4 pt-6 pb-2">
         <button
           type="button"
           disabled={!complete || busy}
           onClick={() => onSubmit(answers)}
-          className="w-full rounded-full bg-accent py-3 font-display text-lg font-bold text-accent-ink shadow-key transition-opacity disabled:opacity-40"
+          className="btn-chunky w-full rounded-2xl bg-accent py-3.5 font-display text-xl font-semibold tracking-wide text-accent-ink disabled:opacity-40"
         >
           {busy ? "Saving…" : complete ? "Lock in my votes" : `${answered}/${questions.length} answered`}
         </button>

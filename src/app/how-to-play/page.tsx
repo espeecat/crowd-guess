@@ -17,7 +17,7 @@ export default function HowToPlayPage() {
       </div>
       <Link
         href="/"
-        className="mt-6 inline-block rounded-full bg-accent px-5 py-2.5 font-bold text-accent-ink shadow-key"
+        className="btn-chunky mt-6 inline-block rounded-2xl bg-accent px-5 py-2.5 font-bold text-accent-ink"
       >
         Play today&apos;s round
       </Link>

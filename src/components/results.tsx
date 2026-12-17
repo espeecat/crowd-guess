@@ -1,24 +1,42 @@
 "use client";
 
+import { useState } from "react";
 import { miss, resultEmoji, standout, standoutLine, targetPercent } from "@/lib/scoring";
 import type { PlayResult, QuestionResult } from "@/lib/types";
 import { AdSlot } from "./ad-slot";
+import { HurdleRun } from "./hurdle-run";
 import { SharePanel } from "./share-panel";
 
 export function Results({ number, play }: { number: number; play: PlayResult }) {
   const top = standout(play.results);
+  const [cleared, setCleared] = useState(0);
+  const finished = cleared >= play.results.length;
+  const shown = play.results.slice(0, cleared);
+  const score = shown.reduce((a, r) => a + r.points, 0);
+
   return (
     <section className="space-y-4">
-      <div className="rounded-2xl bg-surface p-6 text-center shadow-key">
-        <p className="text-sm font-bold uppercase tracking-wide text-ink-soft">Your score</p>
-        <p className="mt-1 font-display text-5xl font-bold tabular-nums">
-          {play.score}
-          <span className="text-2xl text-ink-soft">/{play.max}</span>
-        </p>
-        <p className="mt-2 text-2xl" aria-label="Per-question results">
-          {play.results.map(resultEmoji).join(" ")}
-        </p>
-        {top && <p className="mt-3 text-ink-soft">{standoutLine(top)}</p>}
+      <div className="overflow-hidden rounded-3xl bg-surface shadow-key">
+        <HurdleRun results={play.results} onCleared={setCleared} />
+        <div className="p-5 text-center">
+          <p className="text-sm font-bold uppercase tracking-wide text-ink-soft">Your score</p>
+          <p className="mt-1 font-display text-5xl font-bold tabular-nums" aria-live="polite">
+            {finished ? play.score : score}
+            <span className="text-2xl text-ink-soft">/{play.max}</span>
+          </p>
+          <p className="mt-2 min-h-8 text-2xl" aria-label="Per-question results">
+            {shown.map((r) => (
+              <span key={r.id} className="animate-pop-in mx-0.5 inline-block">
+                {resultEmoji(r)}
+              </span>
+            ))}
+          </p>
+          {top && (
+            <p className={`mt-3 text-ink-soft transition-opacity duration-500 ${finished ? "opacity-100" : "opacity-0"}`}>
+              {standoutLine(top)}
+            </p>
+          )}
+        </div>
       </div>
 
       {play.results.map((r) => (
@@ -70,7 +88,7 @@ function ResultCard({ r }: { r: QuestionResult }) {
               </div>
               <div className="relative mt-0.5 h-2.5 rounded-full bg-surface-2">
                 <div
-                  className={`h-full rounded-full ${isTarget ? "bg-accent" : "bg-line-soft"}`}
+                  className={`h-full rounded-full ${isTarget ? "bg-pick" : "bg-line-soft"}`}
                   style={{ width: `${pct}%` }}
                 />
                 {isTarget && (

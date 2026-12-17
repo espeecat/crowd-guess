@@ -2,8 +2,8 @@
   <title>Moosense</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8a5cff"/>
-      <stop offset="1" stop-color="#5a2fc2"/>
+      <stop offset="0" stop-color="#8fd3ff"/>
+      <stop offset="1" stop-color="#4aa8e8"/>
     </linearGradient>
     <clipPath id="body-clip">
       <ellipse cx="0" cy="0" rx="44" ry="25"/>
@@ -14,7 +14,7 @@
   <rect width="200" height="200" rx="44" fill="url(#bg)"/>
 
   <!-- Ground -->
-  <path d="M0 168 Q100 158 200 168 V200 H0 Z" fill="#4a24a8"/>
+  <path d="M0 168 Q100 158 200 168 V200 H0 Z" fill="#5bb450"/>
 
   <!-- Hurdle -->
   <g>
@@ -24,41 +24,41 @@
     <rect x="73" y="138" width="12" height="12" fill="#ff5a5f"/>
     <rect x="97" y="138" width="12" height="12" fill="#ff5a5f"/>
     <rect x="121" y="138" width="12" height="12" fill="#ff5a5f"/>
-    <rect x="62" y="138" width="76" height="12" rx="3" fill="none" stroke="#2b1a55" stroke-width="2.5"/>
+    <rect x="62" y="138" width="76" height="12" rx="3" fill="none" stroke="#2a2438" stroke-width="2.5"/>
   </g>
 
   <!-- Motion lines -->
-  <g stroke="#d9ccff" stroke-width="4" stroke-linecap="round" opacity="0.8">
+  <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8">
     <path d="M20 66 H44"/>
     <path d="M12 82 H38"/>
     <path d="M22 98 H40"/>
   </g>
 
   <!-- Cow, leaping up and to the right -->
-  <g transform="translate(102 78) rotate(-14)" stroke="#2b1a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(102 78) rotate(-14)" stroke="#2a2438" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <!-- Tail -->
     <path d="M-42 -6 C-58 -12 -62 -26 -70 -30" fill="none"/>
-    <path d="M-74 -34 c4 -2 9 1 8 6 c-1 4 -7 6 -10 2 c-2 -3 -1 -6 2 -8 z" fill="#2b1a55"/>
+    <path d="M-74 -34 c4 -2 9 1 8 6 c-1 4 -7 6 -10 2 c-2 -3 -1 -6 2 -8 z" fill="#2a2438"/>
 
     <!-- Back legs, stretched behind -->
     <path d="M-28 16 L-52 30" stroke-width="12"/>
     <path d="M-28 16 L-52 30" stroke="#ffffff" stroke-width="6.5"/>
     <path d="M-16 20 L-40 38" stroke-width="12"/>
     <path d="M-16 20 L-40 38" stroke="#ffffff" stroke-width="6.5"/>
-    <circle cx="-53" cy="31" r="5.5" fill="#2b1a55"/>
-    <circle cx="-41" cy="39" r="5.5" fill="#2b1a55"/>
+    <circle cx="-53" cy="31" r="5.5" fill="#2a2438"/>
+    <circle cx="-41" cy="39" r="5.5" fill="#2a2438"/>
 
     <!-- Front legs, tucked forward -->
     <path d="M24 18 L44 30 L56 24" fill="none" stroke-width="12"/>
     <path d="M24 18 L44 30 L56 24" fill="none" stroke="#ffffff" stroke-width="6.5"/>
     <path d="M14 22 L32 38 L46 34" fill="none" stroke-width="12"/>
     <path d="M14 22 L32 38 L46 34" fill="none" stroke="#ffffff" stroke-width="6.5"/>
-    <circle cx="57" cy="23.5" r="5.5" fill="#2b1a55"/>
-    <circle cx="47" cy="33.5" r="5.5" fill="#2b1a55"/>
+    <circle cx="57" cy="23.5" r="5.5" fill="#2a2438"/>
+    <circle cx="47" cy="33.5" r="5.5" fill="#2a2438"/>
 
     <!-- Body -->
     <ellipse cx="0" cy="0" rx="44" ry="25" fill="#ffffff"/>
-    <g clip-path="url(#body-clip)" stroke="none" fill="#2b1a55">
+    <g clip-path="url(#body-clip)" stroke="none" fill="#2a2438">
       <path d="M-30 -26 c10 4 14 14 6 22 c-8 7 -20 2 -24 -6 c-2 -6 6 -18 18 -16 z"/>
       <path d="M6 -8 c8 -4 18 0 18 9 c0 8 -10 12 -17 8 c-6 -4 -7 -13 -1 -17 z"/>
     </g>
@@ -76,11 +76,11 @@
       <path d="M-11 -14 Q1 -20 13 -14 Q16 2 12 10 H-10 Q-14 2 -11 -14 Z" fill="#ffffff"/>
       <!-- Muzzle -->
       <rect x="-12" y="4" width="26" height="15" rx="7.5" fill="#ffb3c7"/>
-      <circle cx="-3" cy="11" r="1.8" fill="#2b1a55" stroke="none"/>
-      <circle cx="5" cy="11" r="1.8" fill="#2b1a55" stroke="none"/>
+      <circle cx="-3" cy="11" r="1.8" fill="#2a2438" stroke="none"/>
+      <circle cx="5" cy="11" r="1.8" fill="#2a2438" stroke="none"/>
       <!-- Eyes -->
-      <circle cx="-4" cy="-5" r="2.6" fill="#2b1a55" stroke="none"/>
-      <circle cx="7" cy="-5" r="2.6" fill="#2b1a55" stroke="none"/>
+      <circle cx="-4" cy="-5" r="2.6" fill="#2a2438" stroke="none"/>
+      <circle cx="7" cy="-5" r="2.6" fill="#2a2438" stroke="none"/>
       <circle cx="-3.3" cy="-5.8" r="0.9" fill="#ffffff" stroke="none"/>
       <circle cx="7.7" cy="-5.8" r="0.9" fill="#ffffff" stroke="none"/>
     </g>

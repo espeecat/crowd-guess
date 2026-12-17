@@ -81,9 +81,9 @@ export function Game() {
       <header className="flex items-center justify-between gap-3 py-2">
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG, no optimisation needed */}
-          <img src="/moosense-mark.svg" alt="" width={44} height={44} className="size-11 rounded-xl shadow-key" />
+          <img src="/moosense-mark.svg" alt="" width={48} height={48} className="size-12 -rotate-3 rounded-2xl shadow-key" />
           <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight">
+            <h1 className="font-display text-3xl font-bold tracking-tight">
               Moo<span className="text-accent">sense</span>
             </h1>
             {day && (
@@ -116,7 +116,7 @@ export function Game() {
             <button
               type="button"
               onClick={load}
-              className="mt-4 rounded-full bg-accent px-5 py-2 font-bold text-accent-ink"
+              className="btn-chunky mt-4 rounded-2xl bg-accent px-5 py-2 font-bold text-accent-ink"
             >
               Try again
             </button>
@@ -160,9 +160,9 @@ function Progress({ step, hasVote, hasPredict }: { step: Step; hasVote: boolean;
             aria-current={state === "current" ? "step" : undefined}
             className={`flex-1 rounded-full py-1.5 text-center text-xs font-bold uppercase tracking-wide ${
               state === "current"
-                ? "bg-accent text-accent-ink"
+                ? "bg-pick text-pick-ink"
                 : state === "done"
-                  ? "bg-accent/15 text-accent"
+                  ? "bg-pick/20 text-[var(--pick-dark)]"
                   : "bg-surface text-ink-soft"
             }`}
           >
