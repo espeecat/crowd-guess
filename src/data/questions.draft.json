@@ -1,0 +1,64 @@
+[
+  {
+    "text": "Do you save the best bite of your meal for last?",
+    "options": [
+      "Yes, always",
+      "No, eat it first"
+    ],
+    "split": [
+      62,
+      38
+    ],
+    "target": 1
+  },
+  {
+    "text": "Do you wear shoes inside your home?",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "split": [
+      30,
+      70
+    ],
+    "target": 0
+  },
+  {
+    "text": "Have you ever opened an advent calendar door early?",
+    "options": [
+      "Yes",
+      "Never"
+    ],
+    "split": [
+      48,
+      52
+    ],
+    "target": 0
+  },
+  {
+    "text": "Would you rather have a personal chef or a personal driver?",
+    "options": [
+      "Chef",
+      "Driver"
+    ],
+    "split": [
+      68,
+      32
+    ],
+    "target": 1
+  },
+  {
+    "text": "How do you like your bananas?",
+    "options": [
+      "Slightly green",
+      "Perfectly yellow",
+      "Spotty brown"
+    ],
+    "split": [
+      24,
+      56,
+      20
+    ],
+    "target": 2
+  }
+]

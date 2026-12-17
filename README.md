@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Crowd Guess
 
-## Getting Started
+A daily game: **vote** on today's opinion questions, then **predict** what % of players picked an answer on yesterday's questions. Scored out of 500.
 
-First, run the development server:
+Next.js 16 (App Router, server actions) · Postgres via Drizzle ORM · Neon in production, local Postgres in development.
+
+## How it works
+
+- Questions with `vote_date = D` are voted on day D and predicted on day D+1.
+- Each question has `seed_counts` (~40 fake votes following a plausible split) so early rounds have a crowd; real votes quickly outweigh them.
+- Players are anonymous: a random UUID in the httpOnly `cg_pid` cookie. One vote per player per question (DB unique constraint).
+- Results are only computed and returned when predictions are submitted, then frozen in `plays`.
+
+Key files: `src/db/schema.ts`, `src/lib/game.server.ts`, `src/app/actions.ts`, `src/lib/scoring.ts`, `src/components/game.tsx`.
+
+## Local development
 
 ```bash
+createdb crowd_guess            # or any Postgres
+cp .env.example .env.local      # set DATABASE_URL
+npm install
+npm run db:migrate
+npm run db:seed                 # loads src/data/questions.json, 5/day from the day before round #1
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Testing helpers (local only):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `ALLOW_ANY_DATE=1` in `.env.local` lets you open any round, e.g. `http://localhost:3000/?date=2026-12-18`.
+- `npm run db:simulate -- 2026-12-17 200` adds 200 fake players' votes for a day.
+- `npm test` runs the scoring unit tests.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding questions
 
-## Learn More
+Append to `src/data/questions.json` (`text`, `options`, `split` as rough percentages, optional `target` option index; default 0) and re-run `npm run db:seed`. Questions are assigned to days in order, 5 per day. Aim for questions that split the crowd 30–70.
 
-To learn more about Next.js, take a look at the following resources:
+### Generating questions with Claude
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Local script only; the app never calls Claude. Pick how it reaches Claude with `--via`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| `--via` | Uses | Billing |
+| --- | --- | --- |
+| `subscription` | Your Claude Pro/Max login via the Claude Code CLI (`claude -p`, latest Opus) | Counts toward your plan's usage limits |
+| `api` | `ANTHROPIC_API_KEY` in `.env.local` (Claude Opus 5) | Pay-as-you-go API |
+| `auto` (default) | `api` if `ANTHROPIC_API_KEY` is set, otherwise `subscription` | |
 
-## Deploy on Vercel
+For `subscription`, install Claude Code and sign in once with `claude` (choose your claude.ai account). The script removes any API key from Claude Code's environment so it can't fall back to API billing.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run questions:generate                          # 7 days → src/data/questions.draft.json
+npm run questions:generate -- --days 14 --theme "winter" --via subscription
+# review / edit / delete entries in the draft (keep whole days of 5)
+npm run questions:accept                            # validate, append to questions.json, delete draft
+npm run db:seed
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The script sends your existing questions so Claude avoids repeats, then filters out duplicates, bad splits and too-predictable questions. Running `generate` again tops up the existing draft. Splits are Claude's estimates, used only as the starter votes.
+
+## Deploying (Vercel + Neon)
+
+1. Push this repo to GitHub and import it in Vercel.
+2. In the Vercel project, add **Neon** from Storage / Marketplace — it sets `DATABASE_URL`.
+3. Run migrations and seed against Neon from your machine:
+   ```bash
+   DATABASE_URL="postgres://…neon.tech/…" npx drizzle-kit migrate
+   DATABASE_URL="postgres://…neon.tech/…" npm run db:seed
+   ```
+4. Do **not** set `ALLOW_ANY_DATE` in production.
